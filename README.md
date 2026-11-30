@@ -1,10 +1,13 @@
+# Fruits-and-Vegetables-Plastic-Pollution
+Data processing and computational analysis scripts for a study on plastic pollution in fruits, vegetables and agricultural soils.
+
 # Plastics Chemicals in Fruits and Vegetables: Research Data and Analysis Code
 
 ## 1. Project Overview
 
 This repository provides the research datasets and Python scripts supporting the study entitled:
 
-**Plastics and Chemicals in Fruits and Vegetables: Quantifying Research Imbalances and Gaps between Experimental and Field Exposures**
+**Plastics Chemicals in Fruits and Vegetables: Quantifying Research Imbalances and Gaps between Experimental and Field Exposures**
 
 The study synthesized 7,837 records from 180 studies on fruit and vegetable crops and incorporated measured plastic pollutant occurrence data from 79 agricultural soil studies.
 
@@ -76,7 +79,7 @@ Recalculates field-reference dose categories, fits linear mixed-effects models, 
 
 ## 3. Software and Dependencies
 
-The data extraction and processing workflows were implemented in Python.
+The data extraction and processing workflows were implemented in Python 3.13.
 
 The scripts use relevant Python packages, including:
 
@@ -115,29 +118,15 @@ The statistical analysis scripts provide computational procedures for recalculat
 
 ## 5. Running the Scripts
 
-Users should prepare the corresponding input files before running each script. Run the commands below from the repository root.
+Users should prepare the corresponding input files before running each script.
 
-For Figure 3b, the script automatically reads:
-
-`Supplementary Data/Data S3-Morphology-based field microplastic mass estimates.xlsx`
-
-Run:
-
-```bash
-python "Fig3b Field Microplastic Mass Estimation.py"
-```
-
-An alternative input path and output directory can be supplied:
-
-```bash
-python "Fig3b Field Microplastic Mass Estimation.py" --input "Supplementary Data/Data S3-Morphology-based field microplastic mass estimates.xlsx" --outdir "Fig3b_recalculated"
-```
+The Figure 3b analysis script uses the Data S3 workbook stored in the `Supplementary Data` folder. The other statistical analysis scripts require their respective input datasets or analysis workbooks.
 
 The literature extraction scripts require original PDF publications, the relevant field definitions, and a valid DeepSeek API key.
 
 The data cleaning scripts require the corresponding extracted JSONL files and field definitions.
 
-The other statistical analysis scripts require their respective input datasets or analysis workbooks. API credentials should be configured through environment variables. API keys and other sensitive credentials should never be committed to this repository.
+API credentials should be configured through environment variables. API keys and other sensitive credentials should never be committed to this repository.
 
 ## 6. Data Availability
 

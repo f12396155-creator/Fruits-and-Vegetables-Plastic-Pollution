@@ -63,7 +63,7 @@ Processes extracted JSONL records, constructs agricultural soil occurrence datab
 
 **Fig3b Field Microplastic Mass Estimation.py**
 
-Recalculates morphology-based field microplastic mass estimates and study-level concentration percentiles used in Figure 3b. The script reads Data S3 from the `Supplementary Data` folder by default.
+Recalculates morphology-based field microplastic mass estimates and study-level concentration percentiles used in Figure 3b. The script reads Data S3 from the Supplementary Data folder by default.
 
 **Fig4a Dose Determinants SHAP.py**
 
@@ -120,7 +120,7 @@ The statistical analysis scripts provide computational procedures for recalculat
 
 Users should prepare the corresponding input files before running each script.
 
-The Figure 3b analysis script uses the Data S3 workbook stored in the `Supplementary Data` folder. The other statistical analysis scripts require their respective input datasets or analysis workbooks.
+The Figure 3b analysis script uses the Data S3 workbook stored in the Supplementary Data folder. The other statistical analysis scripts require their respective input datasets or analysis workbooks.
 
 The literature extraction scripts require original PDF publications, the relevant field definitions, and a valid DeepSeek API key.
 

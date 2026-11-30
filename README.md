@@ -21,7 +21,7 @@ The repository includes the following datasets and analysis scripts.
 
 ### 2.1 Research Datasets
 
-The four Excel datasets are stored in the `Supplementary Data` folder.
+The four Excel datasets are stored in the Supplementary Data folder.
 
 **Data S1. Database of plastic pollution in fruits and vegetables.xlsx**
 
@@ -112,7 +112,7 @@ The verification covered study metadata, experimental conditions, contaminant ch
 
 Automated checks were also applied to assess data integrity, field completeness, potential duplication, and unit consistency.
 
-The four datasets provided in the `Supplementary Data` folder correspond to Data S1–S4 in the associated manuscript.
+The four datasets provided in the Supplementary Data folder correspond to Data S1–S4 in the associated manuscript.
 
 The statistical analysis scripts provide computational procedures for recalculating selected results and checking the corresponding analytical outputs.
 

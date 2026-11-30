@@ -1,64 +1,84 @@
 # Plastics Chemicals in Fruits and Vegetables: Research Data and Analysis Code
 
-## 1. Project overview
+## 1. Project Overview
 
-This repository provides the research datasets and Python scripts supporting the study:
+This repository provides the research datasets and Python scripts supporting the study entitled:
 
 **Plastics and Chemicals in Fruits and Vegetables: Quantifying Research Imbalances and Gaps between Experimental and Field Exposures**
 
-The study synthesized 7,837 records from 180 fruit and vegetable studies and incorporated plastic-pollutant occurrence data from 79 agricultural-soil studies. The analyses examined experimental dose selection, field-reference comparisons, plant responses, cross-study prediction, and gaps in evidence linking crop contamination to dietary exposure.
+The study synthesized 7,837 records from 180 studies on fruit and vegetable crops and incorporated measured plastic pollutant occurrence data from 79 agricultural soil studies.
 
-## 2. Repository structure
+The research evaluated experimental dose–response relationships, compared laboratory exposure doses with agricultural soil concentrations, assessed cross-study predictive performance, and examined gaps in evidence linking crop contamination to human dietary exposure.
 
-### 2.1 Supplementary datasets
+This repository contains four research datasets and Python scripts for literature data extraction, data cleaning, field microplastic mass estimation, and statistical analyses.
 
-The four Excel datasets are stored in the `Supplementary Data/` folder.
+## 2. Repository Structure
 
-- **Data S1.** `Supplementary Data/Data S1-Database of plastic pollution in fruits and vegetables.xlsx`  
-  Database of study characteristics, experimental conditions, contaminant properties, and reported outcomes for fruit and vegetable studies.
+The repository includes the following datasets and analysis scripts.
 
-- **Data S2.** `Supplementary Data/Data S2-Database of plastic occurrence in agricultural soils.xlsx`  
-  Database of plastic-pollutant occurrence measurements in agricultural soils.
+### 2.1 Research Datasets
 
-- **Data S3.** `Supplementary Data/Data S3-Morphology-based field microplastic mass estimates.xlsx`  
-  Particle-size-bin inputs, geometric assumptions, condition-level calculations, study-level estimates, and field-reference statistics for morphology-based microplastic mass estimation.
+The four Excel datasets are stored in the `Supplementary Data` folder.
 
-- **Data S4.** `Supplementary Data/Data S4-Dataset for plant response analyses.xlsx`  
-  Treatment-control comparisons, dose-design records, model inputs, analysis results, and the study-level ΣPAE field-reference calculation used in the plant-response analyses.
+**Data S1. Database of plastic pollution in fruits and vegetables.xlsx**
 
-### 2.2 Literature extraction and database construction
+Database of plastic pollution in fruits and vegetables, including study characteristics, experimental conditions, contaminant properties, and reported outcomes.
 
-The following scripts support the literature extraction and database-construction workflow:
+**Data S2. Database of plastic occurrence in agricultural soils.xlsx**
 
-- `Extract Json-Fruit and Vegetable Database.py`  
-  Extracts structured study information and experimental results from fruit and vegetable publications using an LLM-assisted workflow.
+Database of measured plastic pollutant occurrence in agricultural soils.
 
-- `Clean Data-Fruit and Vegetable Database.py`  
-  Processes extracted JSONL records, constructs the fruit and vegetable database, and generates data-quality-control summaries.
+**Data S3. Morphology-based field microplastic mass estimates.xlsx**
 
-- `Extract Json-Agricultural Soil Occurrence.py`  
-  Extracts structured information on plastic-pollutant occurrence in agricultural soils.
+Source data, calculation parameters, and morphology-based estimates of field microplastic mass concentrations.
 
-- `Clean Data-Agricultural Soil Occurrence Database.py`  
-  Processes extracted soil-occurrence JSONL records, constructs the agricultural-soil database, and generates data-quality-control summaries.
+**Data S4. Dataset for plant response analyses.xlsx**
 
-### 2.3 Statistical analysis and figure-related calculations
+Treatment–control comparisons and derived data used for plant response and dose–response analyses. The workbook also includes the study-level ΣPAE field-reference calculation used in the plant-response analyses.
 
-- `Fig3b Field Microplastic Mass Estimation.py`  
-  Recalculates morphology-based particle mass contributions from Data S3, aggregates particle-size bins to sampling-condition level, calculates one median per study, and reproduces the study-level P10, P50, and P90.
+### 2.2 Literature Data Extraction
 
-- `Fig4a Dose Determinants SHAP.py`  
-  Performs CatBoost regression and out-of-fold SHAP analysis of factors associated with experimental-dose selection for Figure 4a. The analysis uses 286 records from 86 studies and 10 repeats of study-grouped fivefold cross-validation.
+**Extract Json-Fruit and Vegetable Database.py**
 
-- `Fig5cd Nanoplastic Inclusive Analysis.py`  
-  Performs nanoplastic-inclusive within-study variance attribution and cross-validation analyses for Figures 5c and 5d.
+Extracts structured study information and experimental results from fruit and vegetable research publications using a Python-based, large language model-assisted workflow.
 
-- `Fig6 Compute Bins MixedLM.py`  
-  Recalculates field-reference dose categories, fits study-random-intercept linear mixed-effects models, and evaluates experimental design coverage for Figure 6.
+**Extract Json-Agricultural Soil Occurrence.py**
 
-## 3. Software and dependencies
+Extracts structured information on plastic pollutant occurrence in agricultural soils using a corresponding extraction workflow.
 
-The workflows were implemented in Python. Relevant packages include:
+### 2.3 Data Cleaning and Database Construction
+
+**Clean Data-Fruit and Vegetable Database.py**
+
+Processes extracted JSONL records, constructs structured Excel databases, and generates data quality-control summaries for fruit and vegetable studies.
+
+**Clean Data-Agricultural Soil Occurrence Database.py**
+
+Processes extracted JSONL records, constructs agricultural soil occurrence databases, and generates data quality-control summaries.
+
+### 2.4 Statistical Analysis and Figure Reproduction
+
+**Fig3b Field Microplastic Mass Estimation.py**
+
+Recalculates morphology-based field microplastic mass estimates and study-level concentration percentiles used in Figure 3b. The script reads Data S3 from the `Supplementary Data` folder by default.
+
+**Fig4a Dose Determinants SHAP.py**
+
+Performs CatBoost regression and SHAP-based analysis of factors associated with experimental dose selection for Figure 4a.
+
+**Fig5cd Nanoplastic Inclusive Analysis.py**
+
+Performs nanoplastic-inclusive variance attribution and cross-validation analyses for Figures 5c and 5d.
+
+**Fig6 Compute Bins MixedLM.py**
+
+Recalculates field-reference dose categories, fits linear mixed-effects models, and evaluates experimental design coverage for Figure 6.
+
+## 3. Software and Dependencies
+
+The data extraction and processing workflows were implemented in Python.
+
+The scripts use relevant Python packages, including:
 
 - pandas
 - NumPy
@@ -70,28 +90,34 @@ The workflows were implemented in Python. Relevant packages include:
 - scikit-learn
 - statsmodels
 
-The literature-extraction scripts use the DeepSeek API (model identifier: `deepseek-flash`) for AI-assisted structured extraction. Package requirements vary by script.
+Additional package requirements may vary depending on the script.
 
-## 4. Reproducibility and data quality control
+The literature extraction scripts use the DeepSeek API (model identifier: deepseek-flash) for AI-assisted structured data extraction.
 
-The computational workflow comprises four stages:
+## 4. Reproducibility and Data Quality Control
+
+The computational workflow consists of four main stages:
 
 1. Literature data extraction.
 2. Structured data processing and cleaning.
 3. Database construction and quality control.
 4. Statistical analysis and figure-related calculations.
 
-AI-assisted extraction outputs were manually checked against the original publications at the individual-field level. Automated checks were also applied to assess data integrity, field completeness, potential duplication, unit consistency, and database relationships.
+All AI-assisted extraction outputs were manually checked against the original publications at the individual-field level.
 
-The four Excel datasets in `Supplementary Data/` correspond to Data S1–S4 in the Supporting Information. The analysis scripts provide computational procedures for recalculating selected results and checking the corresponding analytical outputs.
+The verification covered study metadata, experimental conditions, contaminant characteristics, exposure information, sampling details, and reported outcomes.
 
-## 5. Running the scripts
+Automated checks were also applied to assess data integrity, field completeness, potential duplication, and unit consistency.
 
-Run commands from the repository root unless otherwise specified.
+The four datasets provided in the `Supplementary Data` folder correspond to Data S1–S4 in the associated manuscript.
 
-### Figure 3b: morphology-based field microplastic mass estimation
+The statistical analysis scripts provide computational procedures for recalculating selected results and checking the corresponding analytical outputs.
 
-The script automatically reads:
+## 5. Running the Scripts
+
+Users should prepare the corresponding input files before running each script. Run the commands below from the repository root.
+
+For Figure 3b, the script automatically reads:
 
 `Supplementary Data/Data S3-Morphology-based field microplastic mass estimates.xlsx`
 
@@ -107,12 +133,14 @@ An alternative input path and output directory can be supplied:
 python "Fig3b Field Microplastic Mass Estimation.py" --input "Supplementary Data/Data S3-Morphology-based field microplastic mass estimates.xlsx" --outdir "Fig3b_recalculated"
 ```
 
-The script checks the recalculated particle-bin contributions, 41 condition-level estimates, 13 study-level medians, and P10/P50/P90 against Data S3. Recalculated CSV files are written to `Fig3b_recalculated/` by default.
+The literature extraction scripts require original PDF publications, the relevant field definitions, and a valid DeepSeek API key.
 
-### Other analysis scripts
+The data cleaning scripts require the corresponding extracted JSONL files and field definitions.
 
-The statistical scripts require their corresponding analysis inputs. Supply the input workbook or CSV using the command-line arguments documented in each script. The literature-extraction scripts require the original PDF publications, the relevant field definitions, and a valid API key. API credentials should be configured through environment variables and must not be committed to the repository.
+The other statistical analysis scripts require their respective input datasets or analysis workbooks. API credentials should be configured through environment variables. API keys and other sensitive credentials should never be committed to this repository.
 
-## 6. Data availability
+## 6. Data Availability
 
-Data S1–S4 and the Python scripts supporting literature extraction, data processing, and statistical analyses are publicly available in this repository. The four datasets are also provided as Supporting Information accompanying the manuscript.
+All four research datasets (Data S1–S4) and the Python scripts supporting data extraction, processing, and statistical analyses are publicly available in this repository.
+
+The four datasets are also provided as Supporting Information accompanying the manuscript.
